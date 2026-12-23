@@ -1,0 +1,145 @@
+:root {
+    --text: #1f2a37;
+    --text-muted:#4b5868;
+    --background: #ffffff;
+    --accent: #0b5c6b;
+    --accent-light: #e3f1f3;
+    --border: #c5d0d8;
+
+    --font:"Segoe UI", Ubuntu, Roboto, Helvetica, Arial, sans-serif;
+    --spacing: 1.5rem;
+    --page-width: 70rem;
+    --readind-width: 65ch;
+}
+
+article > .reponse {
+    margin: 0;
+    align-self: center;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height:1.6;
+
+}
+
+header,main,footer {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--spacing);
+}
+
+h1,h2{
+    margin: 0;
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-size:clamp(1.25rem, 3vw,1.5rem);
+}
+
+h2 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+h2, p{
+    margin:1rem 0;
+}
+
+p,ul,ol{
+    max-width: var(--readind-width);
+    margin:0 0 1rem;
+}
+
+a{
+    color: var(--accent);
+}
+
+a:focus-visible {
+    outline:3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+.tableau {
+    margin-top: 2rem;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+}
+
+caption {
+    padding-bottom: 0.75rem;
+    color: var(--text-muted);
+    text-align:left;
+}
+
+th,td {
+    padding:0.8rem 1rem;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    vertical-align:top;
+}
+
+th[scope^="col"] {
+    background: var(--accent);
+    color: #ffffff;
+
+
+}
+
+tr:hover td,tr hover th[scope="row"] {
+    background: var(--accent-light);
+
+}
+
+footer {
+    color: var(--text);
+}
+
+
+@media (min-width: 768px) {
+    section > article {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        column-gap: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    section > article > h2,
+    section > article > p {
+        margin: 0;
+    }
+
+    section > article > ul {
+        grid-column: 2;
+        margin: 1rem 0 0;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+    :root {
+        --spacing: 2.5rem;
+    }
+
+    section > article {
+        column-gap: 3rem;
+        margin-bottom: 3rem;
+    }
+}
